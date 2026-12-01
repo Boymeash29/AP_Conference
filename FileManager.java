@@ -5,6 +5,7 @@ import java.io.FileNotFoundException; // Import this class to handle errors
 import java.util.Scanner;             // Import the Scanner class to read text files
 import java.io.FileWriter;            // Import the FileWriter class
 import java.io.IOException;           // Import the IOException class
+import java.io.BufferedWriter;
 
 public class FileManager {
 
@@ -45,10 +46,16 @@ public class FileManager {
         return attendees;
     }
 
+    public void sortList (String fileName) {
+
+        file = newFile(fileName);
+        
+
+    }
+
     public void addAttendee (String last, String first, int com, String fileName) {
 
         file = new File(fileName);
-        new Attendee(last, first, com);
 
         try {
             // find amount of attendees (would be amazing use of an arraylist)
@@ -60,7 +67,7 @@ public class FileManager {
                 }
             }
 
-            FileWriter myWriter = new FileWriter(fileName);
+            FileWriter myWriter = new FileWriter(fileName, true);
             myWriter.write(count + "," + last + "," + first + "," + com);
             myWriter.close();  // must close manually
         } catch (IOException e) {
