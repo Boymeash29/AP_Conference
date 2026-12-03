@@ -2,6 +2,11 @@ import java.util.Scanner;
 
 public class Prompt {
 
+    public static void clearScreen() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
     public static void main(String[] args) {
 
         boolean run = true;
@@ -10,6 +15,8 @@ public class Prompt {
         Scanner scanner = new Scanner(System.in);
 
         while (run) { 
+            clearScreen();
+            System.out.println("Choose an option");
             System.out.println("1. Add attendee");
             System.out.println("2. Fill tables");
             System.out.println("3. Exit application");
