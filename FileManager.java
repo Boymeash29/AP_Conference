@@ -9,7 +9,7 @@ import java.io.IOException;           // Import the IOException class
 public class FileManager {
 
     File file;
-
+    private int count;
     public Attendee[] readFile(String fileName) {
 
         file = new File(fileName);
@@ -17,7 +17,7 @@ public class FileManager {
 
         try {
             // find amount of attendees (would be amazing use of an arraylist)
-            int count = 0;
+            count = 0;
             try (Scanner counter = new Scanner(file)) {
                 while (counter.hasNextLine()) {
                     counter.nextLine();
@@ -89,7 +89,7 @@ public class FileManager {
 
         try {
             FileWriter myWriter = new FileWriter(fileName, true); // boolean true means add to last line
-            myWriter.write(last + "," + first + "," + com);
+            myWriter.write(count+1 + "," + last + "," + first + "," + com);
             myWriter.close();  // must close manually
         } catch (IOException e) {
             System.out.println("An error occurred.");

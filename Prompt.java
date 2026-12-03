@@ -9,13 +9,13 @@ public class Prompt {
         FileManager manager = new FileManager("names.csv");
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("1. Add attendee");
-        System.out.println("2. Fill tables");
-        System.out.println("3. Exit application");
-        System.out.print("Please enter your choice (1-3): ");
-
-        int choice = scanner.nextInt();
         while (run) { 
+            System.out.println("1. Add attendee");
+            System.out.println("2. Fill tables");
+            System.out.println("3. Exit application");
+            System.out.print("Please enter your choice (1-3): ");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
             switch (choice) { 
                 case 1: 
                     System.out.println("Please provide the first name."); 
@@ -25,10 +25,11 @@ public class Prompt {
                     String last = scanner.nextLine(); 
 
                     System.out.println("Please provide the company ID."); 
-                    int com = scanner.nextInt(); 
+                    int comp = scanner.nextInt(); 
                     scanner.nextLine();
 
-                    manager.addAttendee(last, first, com, "names.csv"); 
+                    manager.addAttendee(last, first, comp, "names.csv"); 
+                    
                     break; 
 
                 case 2: 
