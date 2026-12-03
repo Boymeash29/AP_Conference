@@ -33,7 +33,7 @@ public class FileManager {
                 while (myReader.hasNextLine()) {
                     String data = myReader.nextLine();
                     String[] parts = data.split(",");
-                    attendees[i] = new Attendee(parts[0], parts[1], Integer.parseInt(parts[2])); // TODO: Verify if this works
+                    attendees[i] = new Attendee(parts[1], parts[2], Integer.parseInt(parts[3])); // FIXED
                     i++;
                 }
             }
