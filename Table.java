@@ -6,6 +6,21 @@
 
 public class Table {
 
+    private int tableNum;
+
+    public Table () {
+
+    }
+
+    public void placeAttendee () {
+
+    }
     
-    
+    public int getTable () {
+        return tableNum;
+    }
+
+    public String toString () {
+        return "Table id=" + tableNum;
+    }
 }
