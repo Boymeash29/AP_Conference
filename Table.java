@@ -7,13 +7,23 @@
 public class Table {
 
     private int tableNum;
+    private Attendee[] attendees;
+    private boolean place;
 
-    public Table () {
-
+    public Table (int num, int initSize) {
+        num = tableNum;
+        Attendee[] attendees = new Attendee[initSize];
     }
 
-    public void placeAttendee () {
+    public void placeAttendee (String name, int pos) {
+        attendees[pos] = new Attendee name;
+    }
 
+    public boolean canPlace (Attendee name) {
+        if (attendees[0].getCompany() == attendees[1].getCompany()) {
+            place = false;
+        }
+        return place;
     }
     
     public int getTable () {
